@@ -1,0 +1,89 @@
+{
+  "brand": {
+    "name": "Dress Code",
+    "tagline": "فساتين زفاف · سواريه · خطوبة",
+    "whatsapp": "",
+    "phone": "",
+    "address": "[عنوان المحل]",
+    "hours": "[مواعيد الشغل]",
+    "mapUrl": "",
+    "social": { "facebook": "", "instagram": "", "tiktok": "" }
+  },
+  "theme": {
+    "plum": "#2E1230",
+    "plum2": "#3A1838",
+    "rose": "#C2416B",
+    "gold": "#E3BE73",
+    "blush": "#F6DDE3",
+    "ivory": "#FBF6F1",
+    "ink": "#24131F",
+    "fontDisplay": "El Messiri",
+    "fontBody": "Tajawal",
+    "fontLogo": "Playfair Display",
+    "fontAccent": "Aref Ruqaa"
+  },
+  "settings": {
+    "showPrices": false,
+    "introCurtain": true,
+    "sparkles": true,
+    "customCursor": true
+  },
+  "promo": {
+    "visible": false,
+    "text": "خصم 15% على فساتين الخطوبة لحد آخر الشهر",
+    "from": "2026-12-20",
+    "to": "2026-12-31"
+  },
+  "sections": [
+    { "id": "hero", "visible": true },
+    { "id": "dresses", "visible": true },
+    { "id": "how", "visible": true },
+    { "id": "reviews", "visible": true },
+    { "id": "visit", "visible": true }
+  ],
+  "texts": {
+    "nav.dresses": "الفساتين",
+    "nav.how": "إزاي تحجزي",
+    "nav.visit": "زورينا",
+    "nav.whatsapp": "كلمينا واتساب",
+    "hero.kicker": "لليلة اللي مش هتتكرر",
+    "hero.title": "فستان أحلامك مستنيكي هنا",
+    "hero.text": "فساتين زفاف وسواريه وخطوبة، إيجار وبيع. اختاري تاريخ مناسبتك، وهنقولك على طول إيه الفساتين المتاحة ليكي.",
+    "hero.search": "شوفي المتاح",
+    "dresses.kicker": "المجموعة",
+    "dresses.title": "اختاري فستانك",
+    "dresses.ask": "اسألي على الفستان",
+    "dresses.askOther": "اسألي على تاريخ تاني",
+    "dresses.empty": "مفيش فساتين بالمواصفات دي في التاريخ ده. جربي مقاس أو نوع تاني، أو كلمينا ونشوفلك.",
+    "how.kicker": "سهلة خالص",
+    "how.title": "إزاي تحجزي",
+    "how.1.title": "اختاري الفستان",
+    "how.1.text": "حطي تاريخ مناسبتك وشوفي الفساتين المتاحة فيه بس، من غير ما تضيعي وقتك.",
+    "how.2.title": "تعالي جربيه",
+    "how.2.text": "ابعتيلنا كود الفستان على الواتساب ونحددلك ميعاد بروفة في المحل.",
+    "how.3.title": "احجزيه بعربون",
+    "how.3.text": "الفستان يتقفل باسمك في تاريخك، ومحدش غيرك يقدر يحجزه.",
+    "reviews.kicker": "من عرايسنا",
+    "reviews.title": "قالوا إيه",
+    "visit.title": "زورينا في المحل",
+    "visit.address": "العنوان",
+    "visit.hours": "المواعيد",
+    "visit.whatsapp": "واتساب",
+    "footer.rights": "كل الحقوق محفوظة"
+  },
+  "devices": {
+    "desktop": {
+      "texts": {},
+      "sections": {},
+      "style": { "heroTitle": 86, "heroText": 19, "heroArt": true, "cardsPerRow": 4 }
+    },
+    "mobile": {
+      "texts": {
+        "hero.text": "فساتين زفاف وسواريه وخطوبة. اختاري تاريخ مناسبتك وشوفي المتاح فيه."
+      },
+      "sections": {},
+      "style": { "heroTitle": 44, "heroText": 17, "heroArt": true, "cardsPerRow": 2, "bottomBar": true }
+    }
+  },
+  "reviews": []
+}
