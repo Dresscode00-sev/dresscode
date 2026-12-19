@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dress Code">
+  <defs>
+    <radialGradient id="bg" cx="38%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset=".45" stop-color="#1a1a1a"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBEBB5"/>
+      <stop offset=".3" stop-color="#E3BE73"/>
+      <stop offset=".55" stop-color="#A9802F"/>
+      <stop offset=".8" stop-color="#F3D88E"/>
+      <stop offset="1" stop-color="#B8893B"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#shine)"/>
+  <rect x="26" y="26" width="460" height="460" rx="90" fill="none" stroke="url(#gold)" stroke-width="10"/>
+  <rect x="46" y="46" width="420" height="420" rx="74" fill="none" stroke="url(#gold)" stroke-width="2.5" opacity=".75"/>
+  <path d="M256 74 L266 88 L256 102 L246 88 Z M256 410 L266 424 L256 438 L246 424 Z" fill="url(#gold)"/>
+  <g fill="url(#gold)">
+    <path fill-rule="evenodd" d="M182 132 H262 C352 132 404 188 404 256 C404 324 352 380 262 380 H182 Z M238 168 H262 C318 168 348 206 348 256 C348 306 318 344 262 344 H238 Z"/>
+    <path d="M148 132 H246 V150 H148 Z M148 362 H246 V380 H148 Z"/>
+  </g>
+</svg>
