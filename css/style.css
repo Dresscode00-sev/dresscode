@@ -60,6 +60,10 @@ main>section{scroll-margin-top:84px}
 .nav.is-stuck .nav__in{padding:10px 0}
 .logo{font-family:var(--f-logo);font-style:italic;font-weight:700;font-size:32px;color:var(--plum);text-decoration:none;margin-inline-end:auto;white-space:nowrap}
 .logo--light{color:var(--gold)}
+.nav .logo{display:flex;align-items:center;gap:10px}
+.logo__mark{width:40px;height:40px;border-radius:11px;transition:transform .6s var(--ease-back)}
+.logo:hover .logo__mark{transform:rotate(-8deg) scale(1.08)}
+@media (max-width:760px){.logo__mark{width:34px;height:34px}}
 .nav__links{display:flex;gap:30px}
 .nav__links a{text-decoration:none;color:var(--plum2);position:relative;padding:6px 0}
 .nav__links a::after{content:"";position:absolute;right:0;left:0;bottom:0;height:2px;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
