@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dress Code — فساتين زفاف وسواريه وخطوبة</title>
+<meta name="description" content="فساتين زفاف وسواريه وخطوبة، إيجار وبيع. اختاري تاريخ مناسبتك وشوفي الفساتين المتاحة فيه.">
+<meta name="theme-color" content="#2E1230">
+<meta property="og:title" content="Dress Code — فساتين زفاف وسواريه وخطوبة">
+<meta property="og:description" content="اختاري تاريخ مناسبتك وشوفي الفساتين المتاحة فيه.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" type="module" defer></script>
+</head>
+<body class="is-loading">
+
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="curtain curtain--r"></div>
+  <div class="curtain curtain--l"></div>
+  <div class="intro__mark">
+    <svg viewBox="0 0 200 200" class="intro__ring"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="76"/><path d="M100 4 L112 100 L100 196 L88 100Z"/><path d="M4 100 L100 88 L196 100 L100 112Z"/></svg>
+    <span class="intro__name" data-brand></span>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+<a class="skip" href="#main">انتقلي للمحتوى</a>
+
+<div id="promo" class="promo" hidden>
+  <div class="promo__track"><span data-k="promo"></span><span aria-hidden="true" data-k="promo"></span><span aria-hidden="true" data-k="promo"></span><span aria-hidden="true" data-k="promo"></span></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#top" class="logo" data-brand></a>
+    <nav class="nav__links" aria-label="أقسام الموقع">
+      <a href="#dresses" data-k="nav.dresses"></a>
+      <a href="#how" data-k="nav.how"></a>
+      <a href="#visit" data-k="nav.visit"></a>
+    </nav>
+    <a class="btn btn--wa magnetic" data-wa href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg><span data-k="nav.whatsapp"></span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="hero" data-section="hero">
+  <canvas class="sparkles" id="sparkles" aria-hidden="true"></canvas>
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <span class="kicker reveal" data-k="hero.kicker"></span>
+      <h1 class="hero__title" data-k="hero.title" data-split></h1>
+      <p class="hero__text reveal" data-k="hero.text"></p>
+      <form class="finder reveal" id="finder">
+        <label class="finder__f"><span>تاريخ المناسبة</span><input type="date" id="f-date" required></label>
+        <label class="finder__f"><span>النوع</span><select id="f-type"><option value="">الكل</option></select></label>
+        <label class="finder__f"><span>المقاس</span><select id="f-size"><option value="">الكل</option></select></label>
+        <button class="btn btn--rose magnetic" type="submit"><span data-k="hero.search"></span></button>
+      </form>
+      <p class="finder__msg" id="finder-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <svg class="hero__orn" viewBox="0 0 200 200"><g><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="98"/><path d="M100 2 L112 100 L100 198 L88 100Z"/><path d="M2 100 L100 88 L198 100 L100 112Z"/></g></svg>
+      <div class="arch" id="hero-arch"></div>
+      <div class="hero__badge"><span id="hero-badge-l">متاح دلوقتي</span><b id="hero-badge-n">0</b><span>فستان</span></div>
+    </div>
+  </div>
+  <a href="#dresses" class="scroll-hint" aria-label="انزلي للفساتين"><span></span></a>
+</section>
+
+<section class="dresses" id="dresses" data-section="dresses">
+  <div class="lace-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker reveal" data-k="dresses.kicker"></span><h2 class="sec-title reveal" data-k="dresses.title"></h2></div>
+      <div class="chips reveal" id="chips" role="group" aria-label="فلترة بالنوع"></div>
+    </div>
+    <p class="dresses__ctx" id="dresses-ctx" role="status" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden data-k="dresses.empty"></p>
+  </div>
+</section>
+
+<section class="how" id="how" data-section="how">
+  <div class="wrap">
+    <div class="sec-head sec-head--c"><span class="kicker reveal" data-k="how.kicker"></span><h2 class="sec-title reveal" data-k="how.title"></h2></div>
+    <div class="how__steps">
+      <svg class="thread" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path id="thread-path" d="M10 60 C 180 -20, 320 140, 500 60 S 820 -20, 990 60"/></svg>
+      <article class="step reveal"><span class="step__n">١</span><h3 data-k="how.1.title"></h3><p data-k="how.1.text"></p></article>
+      <article class="step reveal"><span class="step__n">٢</span><h3 data-k="how.2.title"></h3><p data-k="how.2.text"></p></article>
+      <article class="step step--dark reveal"><span class="step__n">٣</span><h3 data-k="how.3.title"></h3><p data-k="how.3.text"></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" data-section="reviews" hidden>
+  <div class="wrap">
+    <div class="sec-head sec-head--c"><span class="kicker reveal" data-k="reviews.kicker"></span><h2 class="sec-title reveal" data-k="reviews.title"></h2></div>
+    <div class="reviews__row" id="reviews-row"></div>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-section="visit">
+  <div class="wrap visit__in">
+    <div class="visit__copy">
+      <h2 class="sec-title reveal" data-k="visit.title"></h2>
+      <dl class="visit__dl reveal">
+        <div><dt data-k="visit.address"></dt><dd data-b="address"></dd></div>
+        <div><dt data-k="visit.hours"></dt><dd data-b="hours"></dd></div>
+        <div><dt data-k="visit.whatsapp"></dt><dd data-b="whatsapp" dir="ltr"></dd></div>
+      </dl>
+      <a class="btn btn--wa magnetic reveal" data-wa href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg><span data-k="nav.whatsapp"></span></a>
+    </div>
+    <div class="visit__art reveal" aria-hidden="true">
+      <div class="visit__frame"><span class="visit__logo" data-brand></span><span class="visit__tag" data-b="tagline"></span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="logo logo--light" data-brand></span>
+    <nav class="foot__social" id="social" aria-label="السوشيال ميديا"></nav>
+    <small>© <span id="year"></span> <span data-brand></span> · <span data-k="footer.rights"></span></small>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="اختصارات">
+  <button type="button" class="mbar__btn mbar__btn--find" id="mbar-find"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>اختاري تاريخك</button>
+  <a class="mbar__btn mbar__btn--wa" data-wa href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg>واتساب</a>
+</nav>
+
+<a class="wa-float" data-wa href="#visit" aria-label="كلمينا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg></a>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer__in">
+    <div class="viewer__stage" id="stage">
+      <div class="viewer__img" id="stage-img"></div>
+      <div class="lens" id="lens" aria-hidden="true"></div>
+      <div class="viewer__tools">
+        <button type="button" class="vt" id="z-in" aria-label="تكبير">+</button>
+        <button type="button" class="vt" id="z-out" aria-label="تصغير">−</button>
+        <button type="button" class="vt" id="z-lens" aria-label="عدسة التكبير" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      </div>
+      <span class="viewer__zoom" id="z-label">1×</span>
+    </div>
+    <div class="viewer__info">
+      <button type="button" class="viewer__x" id="viewer-x" aria-label="قفل">×</button>
+      <span class="kicker" id="viewer-type"></span>
+      <h2 class="viewer__title" id="viewer-title"></h2>
+      <dl class="viewer__dl" id="viewer-dl"></dl>
+      <div class="viewer__thumbs" id="viewer-thumbs"></div>
+      <p class="viewer__state" id="viewer-state"></p>
+      <a class="btn btn--wa magnetic" id="viewer-ask" href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg><span></span></a>
+      <p class="viewer__hint">اسحبي الصورة بعد التكبير، أو استخدمي العجلة أو صباعين على الموبايل.</p>
+    </div>
+  </div>
+</dialog>
+
+<noscript><p style="padding:2rem;text-align:center">الموقع محتاج تشغيل JavaScript عشان يعرض الفساتين.</p></noscript>
+</body>
+</html>
