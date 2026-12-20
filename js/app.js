@@ -126,7 +126,9 @@ export function mediaHTML(d, opts = {}) {
 
 function buildFilters() {
   const types = [...new Set(state.dresses.map((d) => d.type))];
-  const sizes = [...new Set(state.dresses.flatMap((d) => d.sizes))].sort((a, b) => a - b);
+  // المقاسات ممكن تبقى أرقام أو كلام (XL، فري سايز): الأرقام بالترتيب والباقي بعدها
+  const sizes = [...new Set(state.dresses.flatMap((d) => d.sizes.map(String)))]
+    .sort((a, b) => (parseFloat(a) || 1e9) - (parseFloat(b) || 1e9) || a.localeCompare(b, 'ar'));
   $('#f-type').insertAdjacentHTML('beforeend', types.map((x) => `<option>${esc(x)}</option>`).join(''));
   $('#f-size').insertAdjacentHTML('beforeend', sizes.map((x) => `<option>${x}</option>`).join(''));
 
@@ -159,7 +161,7 @@ function matches(d) {
   if (!d.visible) return false;
   if (state.type === 'للبيع') return d.forSale;
   if (state.type && d.type !== state.type) return false;
-  if (state.size && !d.sizes.includes(Number(state.size))) return false;
+  if (state.size && !d.sizes.map(String).includes(state.size)) return false;
   return true;
 }
 

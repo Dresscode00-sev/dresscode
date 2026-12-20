@@ -48,5 +48,7 @@ export function photoHTML(photo, { alt = '', sizes = '(max-width: 700px) 92vw, 3
   const src = photo.src || photo.full;
   const srcset = photo.srcset ? ` srcset="${photo.srcset}" sizes="${sizes}"` : '';
   const w = photo.w ? ` width="${photo.w}" height="${photo.h}"` : '';
-  return `<img src="${src}"${srcset}${w} alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  // نص الفستان اللي اتحدد في البرنامج، عشان الكارت يتقص صح
+  const focus = /^\d{1,3}% \d{1,3}%$/.test(photo.focus || '') ? ` style="object-position:${photo.focus}"` : '';
+  return `<img src="${src}"${srcset}${w}${focus} alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 }
