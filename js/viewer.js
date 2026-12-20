@@ -131,6 +131,13 @@ export function initViewer() {
     if (e.key === '0') reset();
   });
 
+  $('#viewer-avail').addEventListener('click', (e) => {
+    const mv = e.target.closest('[data-mv]');
+    if (mv) { const d = new Date(calM[0], calM[1] + Number(mv.dataset.mv), 1); calM = [d.getFullYear(), d.getMonth()]; renderCal(); return; }
+    const b = e.target.closest('[data-day]');
+    if (b && !b.disabled) pickDay(b.dataset.day);
+  });
+  $('#viewer-state').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (b) pickDay(b.dataset.day); });
   $('#viewer-x').addEventListener('click', close);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   dlg.addEventListener('close', () => opener?.focus());
@@ -146,8 +153,78 @@ function close() {
   } else dlg.close();
 }
 
-export function openViewer(d, from, { date, fmtDay, isFree, waLink, t }) {
+// ---------- الأيام المتاحة ----------
+// الفستان بيتأجر لأكتر من عروسة: الأيام اللي عليها حجز بس هي اللي بتتقفل، وأي يوم تاني متاح.
+let ctx = null, calM = null;
+const pad = (n) => String(n).padStart(2, '0');
+const isoOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const plus = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return isoOf(d); };
+const todayIso = () => isoOf(new Date());
+
+// أقرب يوم فاضي قبل اليوم المطلوب وبعده (لو المناسبة ممكن تتحرك)
+function nearest(day) {
+  let before = null, after = null;
+  for (let i = 1; i <= 120 && !after; i++) { const x = plus(day, i); if (ctx.isFree(current, x)) after = x; }
+  for (let i = 1; i <= 120 && !before; i++) { const x = plus(day, -i); if (x < todayIso()) break; if (ctx.isFree(current, x)) before = x; }
+  return [before, after].filter(Boolean);
+}
+
+function renderCal() {
+  const [y, m] = calM;
+  const first = new Date(y, m, 1);
+  const lead = (first.getDay() + 1) % 7; // الأسبوع بيبدأ السبت
+  const days = new Date(y, m + 1, 0).getDate();
+  const now = new Date(), t0 = todayIso();
+  const canPrev = y > now.getFullYear() || m > now.getMonth();
+  const canNext = (y - now.getFullYear()) * 12 + (m - now.getMonth()) < 11;
+  let cells = '<span></span>'.repeat(lead), busyN = 0;
+  for (let i = 1; i <= days; i++) {
+    const s = isoOf(new Date(y, m, i)), past = s < t0, busy = !past && !ctx.isFree(current, s);
+    if (busy) busyN++;
+    const cls = past ? 'is-past' : busy ? 'is-busy' : 'is-free';
+    cells += `<button type="button" class="av__d ${cls}${s === ctx.date ? ' is-sel' : ''}${s === t0 ? ' is-today' : ''}" data-day="${s}"${past || busy ? ' disabled' : ''} aria-label="${ctx.fmtDay(s)}: ${past ? 'فات' : busy ? 'محجوز' : 'متاح'}">${i.toLocaleString('ar-EG')}</button>`;
+  }
+  const month = new Intl.DateTimeFormat('ar-EG', { month: 'long', year: 'numeric' }).format(first);
+  $('#viewer-avail').innerHTML = `
+    <div class="av__head"><b>${esc(ctx.t('viewer.availTitle') || 'الأيام المتاحة')}</b>
+      <span class="av__nav"><button type="button" data-mv="-1" aria-label="الشهر اللي فات"${canPrev ? '' : ' disabled'}>›</button><span>${month}</span><button type="button" data-mv="1" aria-label="الشهر الجاي"${canNext ? '' : ' disabled'}>‹</button></span></div>
+    <div class="av__wk">${['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'].map((x) => `<span>${x}</span>`).join('')}</div>
+    <div class="av__grid">${cells}</div>
+    <p class="av__hint"><i class="av__k av__k--free"></i>متاح <i class="av__k av__k--busy"></i>محجوز · ${esc(ctx.t('viewer.availHint') || 'الفستان بيتأجر لأكتر من عروسة، والأيام المحجوزة بس هي اللي مقفولة. دوسي على يوم مناسبتك.')}</p>`;
+}
+
+function refresh() {
+  const d = current, date = ctx.date;
+  const free = ctx.isFree(d, date);
+  const st = $('#viewer-state');
+  if (!date) st.innerHTML = '';
+  else if (free) st.innerHTML = `<span class="vs vs--ok">متاح يوم ${esc(ctx.fmtDay(date))}</span>`;
+  else {
+    const alt = nearest(date);
+    st.innerHTML = `<span class="vs vs--no">محجوز يوم ${esc(ctx.fmtDay(date))}</span>` +
+      (alt.length ? `<span class="vs__alt">أقرب يوم فاضي: ${alt.map((x) => `<button type="button" class="vs__chip" data-day="${x}">${esc(ctx.fmtDay(x))}</button>`).join('')}</span>` : '');
+  }
+  const msg = `أهلًا، عايزة أسأل على فستان ${d.code}` + (date ? ` ليوم ${ctx.fmtDay(date)}` : '');
+  const ask = $('#viewer-ask');
+  ask.href = ctx.waLink(msg);
+  if (ask.href.startsWith('https')) { ask.target = '_blank'; ask.rel = 'noopener'; } else { ask.removeAttribute('target'); }
+  ask.querySelector('span').textContent = free || !date ? ctx.t('dresses.ask') : ctx.t('dresses.askOther');
+  renderCal();
+}
+
+function pickDay(day) {
+  ctx.date = day;
+  const [y, m] = day.split('-').map(Number); calM = [y, m - 1];
+  ctx.onPick?.(day);
+  refresh();
+}
+
+export function openViewer(d, from, opts) {
+  const { date } = opts;
   current = d; opener = from;
+  ctx = { ...opts };
+  const base = date ? new Date(date + 'T12:00:00') : new Date();
+  calM = [base.getFullYear(), base.getMonth()];
   const tint = d.art?.tint || '#F6DDE3';
   stage.style.setProperty('--tint', tint);
   lens.style.setProperty('--tint', tint);
@@ -164,16 +241,8 @@ export function openViewer(d, from, { date, fmtDay, isFree, waLink, t }) {
     : '';
   [...$('#viewer-thumbs').children].forEach((b, i) => b.addEventListener('click', () => setShot(i)));
 
-  const free = isFree(d, date);
-  const st = $('#viewer-state');
-  st.textContent = date ? (free ? `متاح يوم ${fmtDay(date)}` : `محجوز يوم ${fmtDay(date)}، اسألي على تاريخ تاني`) : '';
-  st.style.color = free ? '#1E6B45' : '#8A5A0B';
-
-  const msg = `أهلًا، عايزة أسأل على فستان ${d.code}` + (date ? ` ليوم ${fmtDay(date)}` : '');
+  refresh();
   const ask = $('#viewer-ask');
-  ask.href = waLink(msg);
-  if (ask.href.startsWith('https')) { ask.target = '_blank'; ask.rel = 'noopener'; } else { ask.removeAttribute('target'); }
-  ask.querySelector('span').textContent = free || !date ? t('dresses.ask') : t('dresses.askOther');
   ask.onclick = () => { if (!ask.href.startsWith('https')) close(); };
 
   const show = () => { dlg.showModal(); setShot(0); };

@@ -1,6 +1,7 @@
 import { dressSVG, photoHTML } from './art.js';
 import { initEffects, observeReveals, splitWords, countUp, popCards } from './effects.js';
 import { initViewer, openViewer } from './viewer.js';
+import { fancySelect } from './select.js';
 
 // كل محتوى الموقع جاي من ملفين بيانات. البرنامج هو اللي بيكتبهم،
 // فأي تعديل في البرنامج بيظهر هنا من غير ما حد يلمس الكود.
@@ -12,6 +13,7 @@ export const canTransition = () => !!document.startViewTransition && !document.h
 export const esc =(s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const state = { site: null, dresses: [], type: '', size: '', date: '' };
+const fancy = [];
 
 async function load(name) {
   const res = await fetch(DATA_BASE + name + '?v=' + Date.now(), { cache: 'no-store' });
@@ -24,7 +26,13 @@ const mobileQ = matchMedia('(max-width: 760px)');
 const device = () => (mobileQ.matches ? 'mobile' : 'desktop');
 const dev = () => state.site.devices?.[device()] || {};
 
-function t(key) { return dev().texts?.[key] ?? state.site.texts[key] ?? ''; }
+// كلام جديد اتضاف بعد ما الموقع اتعمل: لو البرنامج لسه منشرهوش، الموقع بيستخدم ده
+const FALLBACK = {
+  'nav.tiktok': 'تابعينا على تيك توك',
+  'viewer.availTitle': 'الأيام المتاحة',
+  'viewer.availHint': 'الفستان بيتأجر لأكتر من عروسة، والأيام المحجوزة بس هي اللي مقفولة. دوسي على يوم مناسبتك.',
+};
+function t(key) { return dev().texts?.[key] ?? state.site.texts[key] ?? FALLBACK[key] ?? ''; }
 
 function applyDeviceStyle() {
   const s = dev().style || {};
@@ -60,12 +68,23 @@ function applyTexts() {
     const v = brand[el.dataset.b];
     el.textContent = v || '—';
   });
+  // الإطار اللي في آخر الموقع: صورة لو في، والاسم والجملة تحتها أصغر
+  const vi = brand.visitImage, img = $('#visit-img');
+  if (vi?.src) {
+    img.src = vi.src;
+    if (vi.srcset) { img.srcset = vi.srcset; img.sizes = '(max-width: 760px) 70vw, 340px'; }
+    if (vi.w) { img.width = vi.w; img.height = vi.h; }
+    img.alt = brand.name;
+  }
+  img.hidden = !vi?.src;
+  $('#visit-frame').classList.toggle('has-img', !!vi?.src);
   document.title = `${brand.name} — ${brand.tagline}`;
   $('#year').textContent = new Date().getFullYear();
 
   const social = $('#social');
   const names = { facebook: 'فيسبوك', instagram: 'إنستجرام', tiktok: 'تيك توك' };
   social.innerHTML = Object.entries(brand.social || {})
+    .map(([k, url]) => [k, k === 'tiktok' ? tiktokUrl(url) : url])
     .filter(([, url]) => /^https:\/\//.test(url))
     .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${names[k] || esc(k)}</a>`)
     .join('');
@@ -93,6 +112,24 @@ export function waLink(text) {
   return num ? `https://wa.me/${num}?text=${encodeURIComponent(text)}` : '#visit';
 }
 
+// تيك توك: بيقبل لينك الحساب أو اسمه بس (@dresscode)، ولو مفيش الزراير بتستخبى
+export function tiktokUrl(v) {
+  v = String(v || '').trim();
+  if (!v) return '';
+  if (/^https:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(v)) return v;
+  const h = v.replace(/^@/, '').replace(/^(https?:\/\/)?(www\.)?tiktok\.com\/@?/i, '').split(/[/?#\s]/)[0];
+  return /^[\w.]{2,24}$/.test(h) ? `https://www.tiktok.com/@${h}` : '';
+}
+
+function wireTikTok() {
+  const url = tiktokUrl(state.site.brand.social?.tiktok);
+  const bar = dev().style?.tiktokBar !== false;
+  $$('[data-tt]').forEach((a) => {
+    a.hidden = !url || (a.hasAttribute('data-tt-bar') && !bar);
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  });
+}
+
 function wireWhatsApp() {
   const href = waLink(`أهلًا ${state.site.brand.name}، عايزة أسأل على فستان`);
   $$('[data-wa]').forEach((a) => {
@@ -108,6 +145,14 @@ function renderReviews() {
 }
 
 // ---------- الفساتين ----------
+const SIZE_RANK = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL', 'XXXL', '4XL', '5XL'];
+function sizeRank(z) {
+  const v = String(z).trim().toUpperCase(), i = SIZE_RANK.indexOf(v);
+  if (i >= 0) return i;
+  const n = parseFloat(v);
+  return Number.isFinite(n) ? 100 + n : 1000;
+}
+
 function isoDay(d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
 
 export function isFree(dress, day) {
@@ -126,9 +171,8 @@ export function mediaHTML(d, opts = {}) {
 
 function buildFilters() {
   const types = [...new Set(state.dresses.map((d) => d.type))];
-  // المقاسات ممكن تبقى أرقام أو كلام (XL، فري سايز): الأرقام بالترتيب والباقي بعدها
-  const sizes = [...new Set(state.dresses.flatMap((d) => d.sizes.map(String)))]
-    .sort((a, b) => (parseFloat(a) || 1e9) - (parseFloat(b) || 1e9) || a.localeCompare(b, 'ar'));
+  // المقاسات بالترتيب اللي بيتقال في المحل: S ثم M ثم L ثم XL، وبعدها أي أرقام أو كلام تاني
+  const sizes = [...new Set(state.dresses.flatMap((d) => d.sizes.map(String)))].sort((a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b, 'ar'));
   $('#f-type').insertAdjacentHTML('beforeend', types.map((x) => `<option>${esc(x)}</option>`).join(''));
   $('#f-size').insertAdjacentHTML('beforeend', sizes.map((x) => `<option>${x}</option>`).join(''));
 
@@ -142,6 +186,9 @@ function buildFilters() {
     $('#f-type').value = types.includes(state.type) ? state.type : '';
     update();
   });
+
+  // القوايم بشكل الموقع: النوع ليستة، والمقاسات دواير جنب بعض
+  fancy.push(fancySelect($('#f-type'), { title: 'نوع الفستان' }), fancySelect($('#f-size'), { grid: true, title: 'المقاس' }));
 
   const date = $('#f-date');
   date.min = isoDay(new Date());
@@ -170,6 +217,7 @@ function cardHTML(d, i) {
   const badge = state.date
     ? (free ? `<span class="card__badge">متاح يوم ${fmtDay(state.date)}</span>` : `<span class="card__badge card__badge--no">محجوز في التاريخ ده</span>`)
     : (d.forSale ? `<span class="card__badge card__badge--no">إيجار أو بيع</span>` : '');
+  // الفستان المحجوز في يوم مش بيختفي: بيفضل ظاهر ويتحجز لأي يوم تاني
   const ask = free || !state.date ? t('dresses.ask') : t('dresses.askOther');
   const msg = `أهلًا، عايزة أسأل على فستان ${d.code}` + (state.date ? ` ليوم ${fmtDay(state.date)}` : '');
   const price = state.site.settings.showPrices && d.price ? ` · ${Number(d.price).toLocaleString('ar-EG')} ج` : '';
@@ -182,6 +230,7 @@ function cardHTML(d, i) {
 
 function update({ pop = false } = {}) {
   $$('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.type === state.type)));
+  fancy.forEach((f) => f.sync());
   let list = state.dresses.filter(matches);
   if (state.date) list = [...list.filter((d) => isFree(d, state.date)), ...list.filter((d) => !isFree(d, state.date))];
 
@@ -211,7 +260,11 @@ function wireGrid() {
     if (!m) return;
     const code = m.closest('.card').dataset.code;
     const d = state.dresses.find((x) => x.code === code);
-    openViewer(d, m, { date: state.date, fmtDay, isFree, waLink, t });
+    openViewer(d, m, { date: state.date, fmtDay, isFree, waLink, t, onPick: (day) => {
+      // اليوم اللي اختارته من الفستان بيبقى تاريخها في الموقع كله
+      state.date = day; $('#f-date').value = day; $('#finder-msg').textContent = '';
+      update();
+    } });
   });
 }
 
@@ -237,12 +290,14 @@ async function start() {
   applyTexts();
   applySections();
   wireWhatsApp();
+  wireTikTok();
   renderReviews();
   splitWords($('.hero__title'));
   mobileQ.addEventListener('change', () => {
     applyDeviceStyle();
     applyTexts();
     applySections();
+    wireTikTok();
     splitWords($('.hero__title'));
     $('.hero__title').classList.add('is-in');
     update();
