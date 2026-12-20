@@ -7,7 +7,8 @@
     "address": "[عنوان المحل]",
     "hours": "[مواعيد الشغل]",
     "mapUrl": "",
-    "social": { "facebook": "", "instagram": "", "tiktok": "" }
+    "social": { "facebook": "", "instagram": "", "tiktok": "" },
+    "visitImage": null
   },
   "theme": {
     "plum": "#2E1230",
@@ -46,6 +47,7 @@
     "nav.how": "إزاي تحجزي",
     "nav.visit": "زورينا",
     "nav.whatsapp": "كلمينا واتساب",
+    "nav.tiktok": "تابعينا على تيك توك",
     "hero.kicker": "لليلة اللي مش هتتكرر",
     "hero.title": "فستان أحلامك مستنيكي هنا",
     "hero.text": "فساتين زفاف وسواريه وخطوبة، إيجار وبيع. اختاري تاريخ مناسبتك، وهنقولك على طول إيه الفساتين المتاحة ليكي.",
@@ -54,6 +56,8 @@
     "dresses.title": "اختاري فستانك",
     "dresses.ask": "اسألي على الفستان",
     "dresses.askOther": "اسألي على تاريخ تاني",
+    "viewer.availTitle": "الأيام المتاحة",
+    "viewer.availHint": "الفستان بيتأجر لأكتر من عروسة، والأيام المحجوزة بس هي اللي مقفولة. دوسي على يوم مناسبتك.",
     "dresses.empty": "مفيش فساتين بالمواصفات دي في التاريخ ده. جربي مقاس أو نوع تاني، أو كلمينا ونشوفلك.",
     "how.kicker": "سهلة خالص",
     "how.title": "إزاي تحجزي",
@@ -82,7 +86,7 @@
         "hero.text": "فساتين زفاف وسواريه وخطوبة. اختاري تاريخ مناسبتك وشوفي المتاح فيه."
       },
       "sections": {},
-      "style": { "heroTitle": 44, "heroText": 17, "heroArt": true, "cardsPerRow": 2, "bottomBar": true }
+      "style": { "heroTitle": 44, "heroText": 17, "heroArt": true, "cardsPerRow": 2, "bottomBar": true, "tiktokBar": true }
     }
   },
   "reviews": []
