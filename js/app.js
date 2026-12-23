@@ -1,6 +1,7 @@
 import { dressSVG, photoHTML } from './art.js';
 import { initEffects, observeReveals, splitWords, countUp, popCards } from './effects.js';
 import { initViewer, openViewer } from './viewer.js';
+import { initRequest } from './request.js';
 import { fancySelect } from './select.js';
 
 // كل محتوى الموقع جاي من ملفين بيانات. البرنامج هو اللي بيكتبهم،
@@ -285,6 +286,7 @@ async function start() {
     $('#main').insertAdjacentHTML('afterbegin', '<p style="padding:2rem;text-align:center">في مشكلة في تحميل الفساتين. جربي تعملي ريفريش.</p>');
     return;
   }
+  initRequest(state.site);
   applyTheme(state.site.theme);
   applyDeviceStyle();
   applyTexts();

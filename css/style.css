@@ -402,3 +402,16 @@ main>section{scroll-margin-top:84px}
   .visit__btns .btn{width:100%}
   .visit__img{max-width:70%}
 }
+
+/* ---------- طلب حجز من صفحة الفستان ---------- */
+.rqf{display:grid}
+.rqf .btn{width:100%;justify-content:center;background:var(--rose);color:#fff;border:0;cursor:pointer}
+.rqf .btn[disabled]{opacity:.6}
+.rqf form{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:20px;background:#fff;animation:viewerIn .4s var(--ease)}
+.rqf__t{color:var(--plum);font-size:17px}
+.rqf label{display:grid;gap:4px;font-weight:700;font-size:14px}.rqf label small{font-weight:400;color:var(--muted)}
+.rqf input{width:100%;min-height:46px;padding:0 14px;border:1px solid #CDB9C3;border-radius:14px;background:#fff;font-size:16px;text-align:right}
+.rqf .rqf__w{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;opacity:0}
+.rqf__e{margin:0;color:#A3172F;font-weight:700;font-size:14px}
+.rqf__s,.rqf__hint{margin:0;color:var(--muted);font-size:13px}
+.rqf__ok{margin:0;padding:14px 16px;border-radius:18px;background:#E5F4EC;color:#14532D}.rqf__ok b{display:block;font-size:17px}

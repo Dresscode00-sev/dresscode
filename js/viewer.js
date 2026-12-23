@@ -1,4 +1,5 @@
 import { dressSVG, photoHTML } from './art.js';
+import { mountRequest } from './request.js';
 
 // عارض الفستان: زوم بالعجلة أو بصباعين، سحب، وعدسة تكبير.
 // لو الفستان ليه صور حقيقية، الزوم بيفتح النسخة الأصلية بجودتها الكاملة.
@@ -209,6 +210,7 @@ function refresh() {
   ask.href = ctx.waLink(msg);
   if (ask.href.startsWith('https')) { ask.target = '_blank'; ask.rel = 'noopener'; } else { ask.removeAttribute('target'); }
   ask.querySelector('span').textContent = free || !date ? ctx.t('dresses.ask') : ctx.t('dresses.askOther');
+  mountRequest($('#viewer-req'), { dress: d, date, day: date ? ctx.fmtDay(date) : '', free });
   renderCal();
 }
 
@@ -241,6 +243,7 @@ export function openViewer(d, from, opts) {
     : '';
   [...$('#viewer-thumbs').children].forEach((b, i) => b.addEventListener('click', () => setShot(i)));
 
+  $('#viewer-req').innerHTML = '';
   refresh();
   const ask = $('#viewer-ask');
   ask.onclick = () => { if (!ask.href.startsWith('https')) close(); };
