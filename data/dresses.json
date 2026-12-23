@@ -1,13 +1,186 @@
 {
-  "note": "المصدر الحقيقي للبيانات دي هو البرنامج. الحجوزات هنا تواريخ بس، من غير أي بيانات عملاء.",
+  "note": "الملف ده بيتعمل من البرنامج. الحجوزات تواريخ بس من غير بيانات عملاء.",
+  "updated": "2026-12-23T02:06:05.798Z",
   "dresses": [
-    { "code": "W-014", "name": "زفاف أميرة", "type": "زفاف", "sizes": ["S", "M", "L"], "color": "أوف وايت", "visible": true, "forSale": false, "price": null, "booked": [["2026-12-27", "2026-12-29"]], "photos": [], "art": { "shape": "ball", "tint": "#F6DDE3", "line": "#C2416B" } },
-    { "code": "W-022", "name": "زفاف ملكي", "type": "زفاف", "sizes": ["S", "M"], "color": "أوف وايت", "visible": true, "forSale": true, "price": null, "booked": [["2026-12-19", "2026-12-23"], ["2027-01-14", "2027-01-17"]], "photos": [], "art": { "shape": "royal", "tint": "#FFF0D6", "line": "#B07A12" } },
-    { "code": "W-009", "name": "برنسيس دانتيل", "type": "زفاف", "sizes": ["M"], "color": "أبيض", "visible": true, "forSale": false, "price": null, "booked": [["2026-12-16", "2026-12-20"], ["2026-12-23", "2026-12-25"]], "photos": [], "art": { "shape": "ball", "tint": "#EEF8F2", "line": "#1E6B45" } },
-    { "code": "E-031", "name": "سواريه ساتان", "type": "سواريه", "sizes": ["M"], "color": "موف", "visible": true, "forSale": false, "price": null, "booked": [["2027-01-08", "2027-01-10"]], "photos": [], "art": { "shape": "a", "tint": "#E6E1F8", "line": "#4B3D99" } },
-    { "code": "E-018", "name": "سواريه ترتر", "type": "سواريه", "sizes": ["L", "XL"], "color": "دهبي", "visible": true, "forSale": true, "price": null, "booked": [], "photos": [], "art": { "shape": "mermaid", "tint": "#FDE7C4", "line": "#8A5A0B" } },
-    { "code": "S-007", "name": "خطوبة شيفون", "type": "خطوبة", "sizes": ["L", "XL"], "color": "بينك", "visible": true, "forSale": false, "price": null, "booked": [["2027-01-02", "2027-01-04"]], "photos": [], "art": { "shape": "a", "tint": "#FDEEF2", "line": "#9C2850" } },
-    { "code": "S-014", "name": "خطوبة كريستال", "type": "خطوبة", "sizes": ["S", "M"], "color": "سماوي", "visible": true, "forSale": false, "price": null, "booked": [], "photos": [], "art": { "shape": "column", "tint": "#EAF3FB", "line": "#1D5788" } },
-    { "code": "E-040", "name": "سواريه مخمل", "type": "سواريه", "sizes": ["M", "L"], "color": "نبيتي", "visible": true, "forSale": false, "price": null, "booked": [["2026-12-30", "2027-01-01"]], "photos": [], "art": { "shape": "mermaid", "tint": "#F6DDE3", "line": "#7A2E5C" } }
+    {
+      "code": "E-040",
+      "name": "سواريه مخمل",
+      "type": "سواريه",
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "color": "نبيتي",
+      "visible": true,
+      "forSale": false,
+      "price": null,
+      "salePrice": null,
+      "description": "",
+      "booked": [
+        [
+          "2026-12-28",
+          "2026-12-30"
+        ]
+      ],
+      "photos": [],
+      "art": {
+        "line": "#7A2E5C",
+        "tint": "#F6DDE3",
+        "shape": "mermaid"
+      }
+    },
+    {
+      "code": "S-014",
+      "name": "خطوبة كريستال",
+      "type": "خطوبة",
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "color": "سماوي",
+      "visible": true,
+      "forSale": false,
+      "price": null,
+      "salePrice": null,
+      "description": "",
+      "booked": [],
+      "photos": [],
+      "art": {
+        "line": "#1D5788",
+        "tint": "#EAF3FB",
+        "shape": "column"
+      }
+    },
+    {
+      "code": "S-007",
+      "name": "خطوبة شيفون",
+      "type": "خطوبة",
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "color": "بينك",
+      "visible": true,
+      "forSale": false,
+      "price": null,
+      "salePrice": null,
+      "description": "",
+      "booked": [],
+      "photos": [],
+      "art": {
+        "line": "#9C2850",
+        "tint": "#FDEEF2",
+        "shape": "a"
+      }
+    },
+    {
+      "code": "E-018",
+      "name": "سواريه ترتر",
+      "type": "سواريه",
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "color": "دهبي",
+      "visible": true,
+      "forSale": true,
+      "price": null,
+      "salePrice": null,
+      "description": "",
+      "booked": [],
+      "photos": [],
+      "art": {
+        "line": "#8A5A0B",
+        "tint": "#FDE7C4",
+        "shape": "mermaid"
+      }
+    },
+    {
+      "code": "E-031",
+      "name": "سواريه ساتان",
+      "type": "سواريه",
+      "sizes": [
+        "M"
+      ],
+      "color": "موف",
+      "visible": true,
+      "forSale": false,
+      "price": null,
+      "salePrice": null,
+      "description": "",
+      "booked": [],
+      "photos": [],
+      "art": {
+        "line": "#4B3D99",
+        "tint": "#E6E1F8",
+        "shape": "a"
+      }
+    },
+    {
+      "code": "W-009",
+      "name": "برنسيس دانتيل",
+      "type": "زفاف",
+      "sizes": [
+        "M"
+      ],
+      "color": "أبيض",
+      "visible": true,
+      "forSale": false,
+      "price": null,
+      "salePrice": null,
+      "description": "",
+      "booked": [],
+      "photos": [],
+      "art": {
+        "line": "#1E6B45",
+        "tint": "#EEF8F2",
+        "shape": "ball"
+      }
+    },
+    {
+      "code": "W-022",
+      "name": "زفاف ملكي",
+      "type": "زفاف",
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "color": "أوف وايت",
+      "visible": true,
+      "forSale": true,
+      "price": null,
+      "salePrice": null,
+      "description": "",
+      "booked": [],
+      "photos": [],
+      "art": {
+        "line": "#B07A12",
+        "tint": "#FFF0D6",
+        "shape": "royal"
+      }
+    },
+    {
+      "code": "W-014",
+      "name": "زفاف أميرة",
+      "type": "زفاف",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "color": "أوف وايت",
+      "visible": true,
+      "forSale": false,
+      "price": null,
+      "salePrice": null,
+      "description": "",
+      "booked": [],
+      "photos": [],
+      "art": {
+        "line": "#C2416B",
+        "tint": "#F6DDE3",
+        "shape": "ball"
+      }
+    }
   ]
 }

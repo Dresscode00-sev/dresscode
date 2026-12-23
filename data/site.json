@@ -7,41 +7,19 @@
     "address": "[عنوان المحل]",
     "hours": "[مواعيد الشغل]",
     "mapUrl": "",
-    "social": { "facebook": "", "instagram": "", "tiktok": "" },
+    "social": {
+      "facebook": "",
+      "instagram": "",
+      "tiktok": ""
+    },
     "visitImage": null
   },
-  "theme": {
-    "plum": "#2E1230",
-    "plum2": "#3A1838",
-    "rose": "#C2416B",
-    "gold": "#E3BE73",
-    "blush": "#F6DDE3",
-    "ivory": "#FBF6F1",
-    "ink": "#24131F",
-    "fontDisplay": "El Messiri",
-    "fontBody": "Tajawal",
-    "fontLogo": "Playfair Display",
-    "fontAccent": "Aref Ruqaa"
-  },
-  "settings": {
-    "showPrices": false,
-    "introCurtain": true,
-    "sparkles": true,
-    "customCursor": true
-  },
   "promo": {
-    "visible": false,
-    "text": "خصم 15% على فساتين الخطوبة لحد آخر الشهر",
+    "to": "2026-12-31",
     "from": "2026-12-20",
-    "to": "2026-12-31"
+    "text": "خصم 15% على فساتين الخطوبة لحد آخر الشهر",
+    "visible": false
   },
-  "sections": [
-    { "id": "hero", "visible": true },
-    { "id": "dresses", "visible": true },
-    { "id": "how", "visible": true },
-    { "id": "reviews", "visible": true },
-    { "id": "visit", "visible": true }
-  ],
   "texts": {
     "nav.dresses": "الفساتين",
     "nav.how": "إزاي تحجزي",
@@ -75,19 +53,72 @@
     "visit.whatsapp": "واتساب",
     "footer.rights": "كل الحقوق محفوظة"
   },
+  "theme": {
+    "ink": "#24131F",
+    "gold": "#E3BE73",
+    "plum": "#2E1230",
+    "rose": "#C2416B",
+    "blush": "#F6DDE3",
+    "ivory": "#FBF6F1",
+    "plum2": "#3A1838",
+    "fontBody": "Tajawal",
+    "fontLogo": "Playfair Display",
+    "fontAccent": "Aref Ruqaa",
+    "fontDisplay": "El Messiri"
+  },
   "devices": {
-    "desktop": {
-      "texts": {},
-      "sections": {},
-      "style": { "heroTitle": 86, "heroText": 19, "heroArt": true, "cardsPerRow": 4 }
-    },
     "mobile": {
+      "style": {
+        "heroArt": true,
+        "heroText": 17,
+        "bottomBar": true,
+        "heroTitle": 44,
+        "tiktokBar": true,
+        "cardsPerRow": 2
+      },
       "texts": {
         "hero.text": "فساتين زفاف وسواريه وخطوبة. اختاري تاريخ مناسبتك وشوفي المتاح فيه."
       },
-      "sections": {},
-      "style": { "heroTitle": 44, "heroText": 17, "heroArt": true, "cardsPerRow": 2, "bottomBar": true, "tiktokBar": true }
+      "sections": {}
+    },
+    "desktop": {
+      "style": {
+        "heroArt": true,
+        "heroText": 19,
+        "heroTitle": 86,
+        "cardsPerRow": 4
+      },
+      "texts": {},
+      "sections": {}
     }
   },
-  "reviews": []
+  "reviews": [],
+  "sections": [
+    {
+      "id": "hero",
+      "visible": true
+    },
+    {
+      "id": "dresses",
+      "visible": true
+    },
+    {
+      "id": "how",
+      "visible": true
+    },
+    {
+      "id": "reviews",
+      "visible": true
+    },
+    {
+      "id": "visit",
+      "visible": true
+    }
+  ],
+  "settings": {
+    "sparkles": true,
+    "showPrices": false,
+    "customCursor": true,
+    "introCurtain": true
+  }
 }
