@@ -175,7 +175,7 @@ function buildFilters() {
   // المقاسات بالترتيب اللي بيتقال في المحل: S ثم M ثم L ثم XL، وبعدها أي أرقام أو كلام تاني
   const sizes = [...new Set(state.dresses.flatMap((d) => d.sizes.map(String)))].sort((a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b, 'ar'));
   $('#f-type').insertAdjacentHTML('beforeend', types.map((x) => `<option>${esc(x)}</option>`).join(''));
-  $('#f-size').insertAdjacentHTML('beforeend', sizes.map((x) => `<option>${x}</option>`).join(''));
+  $('#f-size').insertAdjacentHTML('beforeend', sizes.map((x) => `<option>${esc(x)}</option>`).join(''));
 
   const chips = $('#chips');
   const all = ['', ...types, ...(state.dresses.some((d) => d.forSale) ? ['للبيع'] : [])];
@@ -224,7 +224,7 @@ function cardHTML(d, i) {
   const price = state.site.settings.showPrices && d.price ? ` · ${Number(d.price).toLocaleString('ar-EG')} ج` : '';
   return `<article class="card enter${state.date && !free ? ' is-off' : ''}" style="--d:${Math.min(i, 8) * 0.07}s" data-code="${esc(d.code)}">
     <button class="card__media tilt" type="button" style="--tint:${esc(d.art?.tint || '#F6DDE3')}" aria-label="كبّري صور فستان ${esc(d.code)}">${mediaHTML(d)}${badge}</button>
-    <div class="card__row"><span class="card__code">${esc(d.code)}</span><span class="card__meta">${esc(d.type)} · مقاس ${d.sizes.join('، ')}${price}</span></div>
+    <div class="card__row"><span class="card__code">${esc(d.code)}</span><span class="card__meta">${esc(d.type)} · مقاس ${esc(d.sizes.join('، '))}${price}</span></div>
     <a class="card__ask" href="${esc(waLink(msg))}"${waLink(msg).startsWith('https') ? ' target="_blank" rel="noopener"' : ''}>${esc(ask)}</a>
   </article>`;
 }

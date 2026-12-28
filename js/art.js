@@ -1,6 +1,8 @@
 // رسومات الفساتين المؤقتة لحد ما الصور الحقيقية تترفع من البرنامج.
 // متجّهة (SVG)، فالزوم عليها بيفضل حاد مهما كبّرتي.
 let uid = 0;
+// أي كلام جوه علامة HTML (اسم فيه علامة تنصيص كان بيكسر الصورة)
+const at = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const SHAPES = {
   ball:    'M170 70 Q200 58 230 70 L236 150 Q222 168 218 180 L344 478 Q200 502 56 478 L182 180 Q178 168 164 150 Z',
@@ -12,10 +14,10 @@ const SHAPES = {
 
 export function dressSVG(art = {}, { label = '', fit = 'slice' } = {}) {
   const id = 'd' + (++uid);
-  const tint = art.tint || '#F6DDE3';
-  const line = art.line || '#C2416B';
+  const tint = at(art.tint || '#F6DDE3');
+  const line = at(art.line || '#C2416B');
   const shape = SHAPES[art.shape] || SHAPES.ball;
-  const aria = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+  const aria = label ? `role="img" aria-label="${at(label)}"` : 'aria-hidden="true"';
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid ${fit}" ${aria}>
   <defs>
     <pattern id="${id}l" width="18" height="18" patternUnits="userSpaceOnUse">
@@ -46,9 +48,9 @@ export function dressSVG(art = {}, { label = '', fit = 'slice' } = {}) {
 
 export function photoHTML(photo, { alt = '', sizes = '(max-width: 700px) 92vw, 320px', eager = false } = {}) {
   const src = photo.src || photo.full;
-  const srcset = photo.srcset ? ` srcset="${photo.srcset}" sizes="${sizes}"` : '';
+  const srcset = photo.srcset ? ` srcset="${at(photo.srcset)}" sizes="${sizes}"` : '';
   const w = photo.w ? ` width="${photo.w}" height="${photo.h}"` : '';
   // نص الفستان اللي اتحدد في البرنامج، عشان الكارت يتقص صح
   const focus = /^\d{1,3}% \d{1,3}%$/.test(photo.focus || '') ? ` style="object-position:${photo.focus}"` : '';
-  return `<img src="${src}"${srcset}${w}${focus} alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  return `<img src="${at(src)}"${srcset}${w}${focus} alt="${at(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 }
