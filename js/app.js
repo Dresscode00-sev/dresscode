@@ -207,8 +207,7 @@ function buildFilters() {
 
 function matches(d) {
   if (!d.visible) return false;
-  if (state.type === 'للبيع') return d.forSale;
-  if (state.type && d.type !== state.type) return false;
+  if (state.type === 'للبيع' ? !d.forSale : state.type && d.type !== state.type) return false;
   if (state.size && !d.sizes.map(String).includes(state.size)) return false;
   return true;
 }

@@ -207,8 +207,9 @@ function refresh() {
   }
   const msg = `أهلًا، عايزة أسأل على فستان ${d.code}` + (date ? ` ليوم ${ctx.fmtDay(date)}` : '');
   const ask = $('#viewer-ask');
-  ask.href = ctx.waLink(msg);
-  if (ask.href.startsWith('https')) { ask.target = '_blank'; ask.rel = 'noopener'; } else { ask.removeAttribute('target'); }
+  // المكتوب نفسه، مش ask.href: ده بيرجع لينك الصفحة كامل، فدايماً بيبدأ بـ https
+  const wa = ctx.waLink(msg); ask.setAttribute('href', wa);
+  if (wa.startsWith('https')) { ask.target = '_blank'; ask.rel = 'noopener'; } else { ask.removeAttribute('target'); }
   ask.querySelector('span').textContent = free || !date ? ctx.t('dresses.ask') : ctx.t('dresses.askOther');
   mountRequest($('#viewer-req'), { dress: d, date, day: date ? ctx.fmtDay(date) : '', free });
   renderCal();
@@ -246,7 +247,7 @@ export function openViewer(d, from, opts) {
   $('#viewer-req').innerHTML = '';
   refresh();
   const ask = $('#viewer-ask');
-  ask.onclick = () => { if (!ask.href.startsWith('https')) close(); };
+  ask.onclick = () => { if (!ask.getAttribute('href').startsWith('https')) close(); };
 
   const show = () => { dlg.showModal(); setShot(0); };
   if (canVT()) {

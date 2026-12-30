@@ -35,11 +35,14 @@ export function mountRequest(box, { dress, date, day, free }) {
     if (digits.length < 10 || (/^0?1/.test(digits) && !/^01\d{9}$/.test(digits))) return bad('phone');
     go.disabled = true; go.textContent = 'بنبعت…';
     let r = null;
+    // مش AbortSignal.timeout: مش موجودة في الآيفون القديم، والطلب ماكانش بيتبعت خالص
+    const stop = new AbortController(), clock = setTimeout(() => stop.abort(), 15000);
     try {
-      const x = await fetch(`${cfg.url}/rest/v1/rpc/submit_request`, { method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000),
+      const x = await fetch(`${cfg.url}/rest/v1/rpc/submit_request`, { method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, signal: stop.signal,
         body: JSON.stringify({ p_shop: cfg.shop, p_code: dress.code, p_event: date, p_name: f.n.value.trim(), p_phone: digits, p_note: f.t.value.trim(), p_web: f.w.value }) });
       r = x.ok ? await x.json() : null;
     } catch { /* النت */ }
+    clearTimeout(clock);
     if (r?.ok) {
       sent.add(key);
       if (r.id) fetch(`${cfg.url}/functions/v1/push`, { method: 'POST', keepalive: true, headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'request', ref: r.id }) }).catch(() => {});
